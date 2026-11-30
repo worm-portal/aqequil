@@ -192,7 +192,14 @@ def preprocess(input_filename,
             return sum_val
 
         pressure_bar = []
-        for T in temp_degC:
+        if len(grid_temps) == 1:
+            # single T-P point database: no interpolating polynomial exists,
+            # so every sample must be at the grid temperature
+            for T in temp_degC:
+                if not np.isclose(T, grid_temps[0], atol=1e-4):
+                    raise ValueError(f"Error: one or more temperatures in this sample set ({T} C) does not match the single temperature of this thermodynamic dataset ({grid_temps[0]} C).")
+                pressure_bar.append(grid_press[0])
+        for T in (temp_degC if len(grid_temps) > 1 else []):
             if grid_temps[0] <= T <= grid_temps[len(poly_coeffs_1)-1]:
                 pressure_bar.append(f1(T))
             elif grid_temps[len(poly_coeffs_1)-1] <= T <= grid_temps[-1]:

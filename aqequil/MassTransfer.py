@@ -4285,7 +4285,18 @@ class Reactant:
             - the value of b_eq1 represents dXi(n)/dXi (mol/mol)
             - the value of b_eq2 represents d2Xi(n)/dXi2 (mol/mol2)
             - the value of b_eq3 represents d3Xi(n)/dXi3 (mol/mol3)
-        
+
+        special_reactant_dict : dict, default {}
+            Elemental composition of the reactant, used only when
+            `reactant_type` is "Special reactant". Keys are element symbols
+            (e.g., "Ca", "C", "O", "H") and values are moles of that element
+            per mole of the reactant, i.e., its stoichiometric coefficients.
+            For example, a reactant equivalent to CaMg(CO3)2 would be
+            ``{"Ca": 1, "Mg": 1, "C": 2, "O": 6}``. Because this defines what
+            one mole of the reactant is, `amount_remaining`,
+            `amount_destroyed`, and the rate coefficients are all expressed in
+            moles of this formula unit.
+
         hide_traceback : bool, default True
             Hide traceback message when encountering errors handled by this class?
             When True, error messages handled by this class will be short and to

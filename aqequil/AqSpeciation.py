@@ -2283,8 +2283,8 @@ class AqEquil(object):
                     except:
                         n_TP_points = 8
                     if n_TP_points == 1:
-                        grid_temps = grid_temps[0]
-                        grid_press = grid_press[0]
+                        grid_temps = [grid_temps[0]]
+                        grid_press = [grid_press[0]]
 
                     try:
                         water_model = data0_lines[1].split("model: ")[1] # extract water model from the second line of data0 file
